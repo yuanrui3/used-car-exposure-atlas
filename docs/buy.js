@@ -486,6 +486,19 @@ fetch("assets/county-shopping.json")
   });
 const routes = [
   {
+    from: "Hillsboro, OR",
+    to: "Vancouver, WA",
+    counties: "Washington (OR) → Clark (WA)",
+    minutes: 36,
+    discount: 8.0,
+    levels: "54.5 → 47.9",
+    sample: "197 / 245",
+    evidence: "Strongest lead",
+    check: "5 comparable pairs showed a median discount of 9.3%. With one pair removed at a time, the median ranged from 4.7% to 11.3% lower.",
+    source:
+      "https://www.travelmath.com/driving-time/from/Hillsboro,+OR/to/Vancouver,+WA",
+  },
+  {
     from: "Eagan, MN",
     to: "Cambridge, MN",
     counties: "Dakota → Isanti",
@@ -493,7 +506,8 @@ const routes = [
     discount: 16.4,
     levels: "61.8 → 42.7",
     sample: "242 / 273",
-    check: "Six near-pairs showed a median 11.7% lower ask.",
+    evidence: "Exploratory",
+    check: "6 comparable pairs showed a median discount of 11.7%. With one pair removed at a time, the median ranged from 0.4% higher to 22.4% lower.",
     source: "https://www.trippy.com/drive/Eagan-to-Cambridge-MN",
   },
   {
@@ -504,7 +518,8 @@ const routes = [
     discount: 11.0,
     levels: "61.4 → 42.7",
     sample: "208 / 273",
-    check: "Four near-pairs showed a median 8.0% lower ask.",
+    evidence: "Exploratory",
+    check: "4 comparable pairs showed a median discount of 8.0%. With one pair removed at a time, the median ranged from 0.1% higher to 15.4% lower.",
     source:
       "https://www.travelmath.com/driving-time/from/Minneapolis,+MN/to/Cambridge,+MN",
   },
@@ -516,20 +531,9 @@ const routes = [
     discount: 18.7,
     levels: "53.1 → 42.7",
     sample: "256 / 273",
-    check: "Six near-pairs showed a smaller 4.4% median discount.",
+    evidence: "Exploratory",
+    check: "6 comparable pairs showed a median discount of 4.4%. With one pair removed at a time, the median ranged from 4.5% higher to 12.5% lower.",
     source: "https://www.trippy.com/distance/Anoka-to-Cambridge-MN",
-  },
-  {
-    from: "Hillsboro, OR",
-    to: "Vancouver, WA",
-    counties: "Washington (OR) → Clark (WA)",
-    minutes: 36,
-    discount: 8.0,
-    levels: "54.5 → 47.9",
-    sample: "197 / 245",
-    check: "Five near-pairs showed a median 9.3% lower ask.",
-    source:
-      "https://www.travelmath.com/driving-time/from/Hillsboro,+OR/to/Vancouver,+WA",
   },
 ];
 function clearQuote(i) {
@@ -559,7 +563,9 @@ for (const r of routes) {
     r.from +
     " → " +
     r.to +
-    '</h3><p class="note">' +
+    '</h3><p class="note"><strong>' +
+    r.evidence +
+    "</strong> · " +
     r.counties +
     " · " +
     r.minutes +

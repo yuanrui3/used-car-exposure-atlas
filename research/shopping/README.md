@@ -16,6 +16,7 @@ python compare.py
 python pricemodel.py
 python routes.py
 python audit_routes.py
+python replay_routes.py
 python export.py
 ```
 
@@ -28,6 +29,12 @@ python export.py
 - The four featured routes have at least 100 supported cars at each end, non-overlapping county bootstrap intervals, a cheaper destination in both periods and after dropping each county’s most frequent rounded ad location, and a same-direction median among at least three disjoint near-pairs. The near-pairs match model family, seller type, reported condition, drive, fuel and transmission, at most one model year and 10,000 odometer miles apart. Ties are resolved using year difference and mileage before looking at price. The destination’s price discount is one minus the ratio of its adjusted price level to the origin’s.
 - Start with higher-exposure origins (65th percentile or above) and below-median destinations. Check the atlas’s 11 categories, dropping one at a time, increasing winter to 25%, its missing-data intervals, and the average of winter, moisture, heat, cold, dust, flood and hail. Route times are for the named towns and exclude traffic delays. The file [featured-routes.csv](featured-routes.csv) records the comparisons. Three origins share a single destination market.
 - Results describe the listed asking prices during this snapshot. Actual transactions, maintenance histories, confirmed condition, household income, negotiation and remaining repair life are unobserved. County price differences combine market and selection effects. A private inspection and the VIN’s actual registration and service records determine how comparable two individual cars are.
+
+## Sensitivity of the four featured routes
+
+Run `python replay_routes.py` after `pricemodel.py` to regenerate [the replay table](route-sensitivity.csv) from the frozen September 29–November 2, 2026 snapshot. Each route has only five to seven eligible links between listings. The replay enumerates disjoint sets, minimizing total absolute year gaps and then total absolute mileage gaps at the greedy count and at the maximum count. Exact ties follow the original year, mileage and listing ID order. Prices enter only after matching. Positive discounts mean lower destination asks, calculated as 100 × (1 − exp(median log destination/origin price ratio)).
+
+Both optima selected the original pairs. Minneapolis had four possible maximum matchings and all gave the same median. The other three routes each had one. The last two columns remove each selected pair in turn without rematching. Only Hillsboro–Vancouver stayed positive throughout (4.74% to 11.28%). The three Cambridge routes are exploratory because each can reverse after a single deletion. These ranges measure sensitivity to individual pairs. The county regression is separate. Reserve a later snapshot for independent validation because the original route selection used this period and three routes share a market.
 
 ## Tax and out-the-door comparisons
 

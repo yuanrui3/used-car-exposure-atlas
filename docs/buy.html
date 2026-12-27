@@ -85,10 +85,11 @@
       <section id="routes" class="market">
         <h2>Where to search within three hours</h2>
         <p>
-          Four town-to-town routes with lower typical asking prices and lower
-          overall exposure in the destination county. On each route, both halves
-          of the listing period showed a price advantage. A car’s time spent in
-          the destination county still needs to be verified.
+          <strong>Hillsboro to Vancouver is the strongest lead.</strong>
+          Only this route still favored the destination every time we removed
+          one comparable pair. The three Minnesota routes share one destination,
+          and removing a single pair can reverse each result. Check where the
+          car spent its winters and compare written quotes before traveling.
         </p>
         <div class="routegrid" id="routeCards"></div>
         <p>
@@ -141,7 +142,7 @@
           >
         </p>
         <details>
-          <summary>How the routes were selected</summary>
+          <summary>How we selected and checked these routes</summary>
           <p>
             Each county had at least 100 supported listings. The destination
             scored lower under the eleven-factor index, under a seven-factor
@@ -159,9 +160,20 @@
             matching model family, self-reported condition, fuel, drive,
             transmission and seller type, at most one model year apart and
             within 10,000 miles. These small samples check direction only.
-            Percentages are county-level estimates before tax, fees or repairs.
+            The adjusted figures compare county markets. The smaller paired
+            samples compare individual listings. Both use asking prices before
+            tax, fees or repairs.
             Route selection is exploratory and the evidence comes from one
             listing source and a five-week snapshot.
+          </p>
+          <p>
+            We repeated the matching at the original pair count and the largest
+            possible count, minimizing year gaps first and mileage gaps second.
+            Both methods selected the original pairs on all four routes. The
+            ranges on the cards show how the median discount changed when we
+            removed one pair at a time. They measure sensitivity to the sample,
+            not the savings a buyer should expect.
+            <a href="https://github.com/yuanrui3/used-car-exposure-atlas/blob/main/research/shopping/route-sensitivity.csv">View the replay results</a>.
           </p>
         </details>
       </section>
@@ -213,6 +225,6 @@
       <a href="#quotes">Back to comparison</a>
     </footer>
     <script src="assets/geography.js"></script>
-    <script src="buy.js"></script>
+    <script src="buy.js?v=2"></script>
   </body>
 </html>

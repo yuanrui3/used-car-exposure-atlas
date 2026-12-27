@@ -1,0 +1,13 @@
+route,method,pairs,discount_pct,one_year_gaps,median_mileage_gap,max_mileage_gap,pairs_in_common_with_greedy,feasible_matchings,min_pairing_discount_pct,max_pairing_discount_pct,leave_one_out_min_pct,leave_one_out_max_pct
+Eagan to Cambridge,greedy,6,11.7167,5,6517.0,9606,6,1,11.7167,11.7167,-0.411,22.3795
+Eagan to Cambridge,optimal_fixed,6,11.7167,5,6517.0,9606,6,1,11.7167,11.7167,-0.411,22.3795
+Eagan to Cambridge,optimal_max,6,11.7167,5,6517.0,9606,6,1,11.7167,11.7167,-0.411,22.3795
+Minneapolis to Cambridge,greedy,4,7.9796,2,5262.5,9579,4,4,7.9796,7.9796,-0.1112,15.4166
+Minneapolis to Cambridge,optimal_fixed,4,7.9796,2,5262.5,9579,4,4,7.9796,7.9796,-0.1112,15.4166
+Minneapolis to Cambridge,optimal_max,4,7.9796,2,5262.5,9579,4,4,7.9796,7.9796,-0.1112,15.4166
+Anoka to Cambridge,greedy,6,4.3699,6,7349.5,8931,6,1,4.3699,4.3699,-4.5465,12.5258
+Anoka to Cambridge,optimal_fixed,6,4.3699,6,7349.5,8931,6,1,4.3699,4.3699,-4.5465,12.5258
+Anoka to Cambridge,optimal_max,6,4.3699,6,7349.5,8931,6,1,4.3699,4.3699,-4.5465,12.5258
+Hillsboro to Vancouver,greedy,5,9.3474,2,1968.0,8100,5,1,9.3474,9.3474,4.7407,11.2827
+Hillsboro to Vancouver,optimal_fixed,5,9.3474,2,1968.0,8100,5,1,9.3474,9.3474,4.7407,11.2827
+Hillsboro to Vancouver,optimal_max,5,9.3474,2,1968.0,8100,5,1,9.3474,9.3474,4.7407,11.2827
